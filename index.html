@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Amigo Secreto</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Flocos de neve -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-gift logo-icon"></i>
+                <h1 class="title">Amigo Secreto</h1>
+            </div>
+            <p class="subtitle">Organize seu sorteio de forma mágica e secreta! ✨</p>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="cadastro">
+                <i class="fas fa-user-plus"></i> Cadastrar
+            </button>
+            <button class="tab-btn" data-tab="participantes">
+                <i class="fas fa-users"></i> Participantes
+            </button>
+            <button class="tab-btn" data-tab="sorteio">
+                <i class="fas fa-random"></i> Sortear
+            </button>
+            <button class="tab-btn" data-tab="revelar">
+                <i class="fas fa-eye"></i> Revelar
+            </button>
+        </nav>
+
+        <!-- Conteúdo das Tabs -->
+        <main class="main-content">
+            <!-- Tab Cadastro -->
+            <section class="tab-content active" id="cadastro">
+                <div class="card glass-effect">
+                    <h2><i class="fas fa-user-plus"></i> Adicionar Participante</h2>
+                    <form id="form-cadastro">
+                        <div class="input-group">
+                            <input type="text" id="nome" placeholder=" " required>
+                            <label for="nome">Nome do Participante</label>
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email">E-mail (opcional para notificação)</label>
+                            <i class="fas fa-envelope input-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="desejos" placeholder=" " rows="3"></textarea>
+                            <label for="desejos">Lista de Desejos</label>
+                            <i class="fas fa-heart input-icon"></i>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus-circle"></i> Adicionar
+                            <span class="btn-shine"></span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Tab Participantes -->
+            <section class="tab-content" id="participantes">
+                <div class="card glass-effect">
+                    <h2><i class="fas fa-users"></i> Lista de Participantes</h2>
+                    <div class="participants-count">
+                        <span id="count">0</span> participantes cadastrados
+                    </div>
+                    <ul class="participants-list" id="lista-participantes">
+                        <!-- Participantes serão inseridos via JS -->
+                    </ul>
+                    <div class="empty-state" id="empty-state">
+                        <i class="fas fa-user-friends"></i>
+                        <p>Nenhum participante cadastrado ainda</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Sorteio -->
+            <section class="tab-content" id="sorteio">
+                <div class="card glass-effect">
+                    <h2><i class="fas fa-magic"></i> Realizar Sorteio</h2>
+                    <div class="sorteio-info">
+                        <div class="info-box">
+                            <i class="fas fa-users"></i>
+                            <span id="total-participantes">0</span>
+                            <p>Participantes</p>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="status-sorteio">Pendente</span>
+                            <p>Status</p>
+                        </div>
+                    </div>
+                    <div class="sorteio-animation" id="sorteio-animation">
+                        <div class="gift-box">
+                            <div class="gift-lid"></div>
+                            <div class="gift-body"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-magic" id="btn-sortear">
+                        <i class="fas fa-hat-wizard"></i> Realizar Sorteio Mágico
+                        <span class="magic-sparkles"></span>
+                    </button>
+                    <p class="warning-text">
+                        <i class="fas fa-lock"></i> O sorteio é criptografado e secreto!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Tab Revelar -->
+            <section class="tab-content" id="revelar">
+                <div class="card glass-effect">
+                    <h2><i class="fas fa-user-secret"></i> Descobrir Seu Amigo Secreto</h2>
+                    <p class="reveal-description">
+                        Digite seu nome para descobrir quem você tirou. 
+                        <br>Apenas você verá o resultado! 🤫
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="nome-revelar" placeholder=" " required>
+                        <label for="nome-revelar">Seu Nome</label>
+                        <i class="fas fa-user-secret input-icon"></i>
+                    </div>
+                    <div class="password-protection">
+                        <div class="input-group">
+                            <input type="password" id="senha-revelar" placeholder=" ">
+                            <label for="senha-revelar">Senha do Grupo (se houver)</label>
+                            <i class="fas fa-key input-icon"></i>
+                        </div>
+                    </div>
+                    <button class="btn btn-reveal" id="btn-revelar">
+                        <i class="fas fa-envelope-open-text"></i> Revelar Meu Amigo Secreto
+                    </button>
+                    
+                    <!-- Resultado Secreto -->
+                    <div class="secret-result hidden" id="secret-result">
+                        <div class="result-card">
+                            <div class="confetti-container" id="confetti"></div>
+                            <i class="fas fa-gift result-icon"></i>
+                            <h3>Seu Amigo Secreto é:</h3>
+                            <p class="secret-name" id="secret-name"></p>
+                            <div class="wishlist" id="wishlist">
+                                <h4><i class="fas fa-heart"></i> Lista de Desejos:</h4>
+                                <p id="wishlist-content"></p>
+                            </div>
+                            <button class="btn btn-close" id="btn-fechar">
+                                <i class="fas fa-times"></i> Fechar (Auto em 10s)
+                            </button>
+                            <div class="auto-close-timer">
+                                <div class="timer-bar" id="timer-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Feito com <i class="fas fa-heart pulse"></i> para momentos especiais</p>
+            <p class="security-badge">
+                <i class="fas fa-shield-alt"></i> Dados protegidos localmente
+            </p>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal hidden" id="modal-confirmar">
+        <div class="modal-content glass-effect">
+            <i class="fas fa-exclamation-triangle modal-icon"></i>
+            <h3>Confirmar Sorteio</h3>
+            <p>Tem certeza que deseja realizar o sorteio? Esta ação não pode ser desfeita!</p>
+            <div class="modal-buttons">
+                <button class="btn btn-cancel" id="btn-cancelar">Cancelar</button>
+                <button class="btn btn-confirm" id="btn-confirmar">Confirmar</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        /* ===== VARIÁVEIS E RESET ===== */
+:root {
+    --primary: #667eea;
+    --primary-dark: #5a67d8;
+    --secondary: #f093fb;
+    --accent: #4fd1c5;
+    --success: #48bb78;
+    --warning: #ed8936;
+    --danger: #fc8181;
+    --dark: #1a202c;
+    --darker: #0d1117;
+    --light: #f7fafc;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4fd1c5 0%, #667eea 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--darker);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--light);
+}
+
+/* ===== BACKGROUND ANIMADO ===== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at top left, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at center, rgba(79, 209, 197, 0.1) 0%, transparent 70%);
+    z-index: -2;
+    animation: bgPulse 10s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ===== PARTÍCULAS ===== */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 15s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== FLOCOS DE NEVE ===== */
+.snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    font-size: 1rem;
+    opacity: 0.8;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.logo-icon {
+    font-size: 3rem;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 10px;
+}
+
+/* ===== NAVEGAÇÃO ===== */
+.nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    border: none;
+    background: var(--glass-bg);
+    color: var(--light);
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tab-btn.active {
+    background: var(--gradient-1);
+    border-color: transparent;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+}
+
+/* ===== CARDS ===== */
+.card {
+    padding: 30px;
+    border-radius: 20px;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-effect {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--light);
+}
+
+.card h2 i {
+    color: var(--secondary);
+}
+
+/* ===== INPUTS ===== */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 2px solid var(--glass-border);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--light);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.input-group label {
+    position: absolute;
+    left: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    font-size: 0.95rem;
+}
+
+.input-group textarea ~ label {
+    top: 20px;
+    transform: none;
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    top: -10px;
+    left: 15px;
+    font-size: 0.8rem;
+    background: var(--dark);
+    padding: 0 8px;
+    color: var(--primary);
+    border-radius: 4px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.input-group textarea ~ .input-icon {
+    top: 20px;
+    transform: none;
+}
+
+/* ===== BOTÕES ===== */
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--gradient-1);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover .btn-shine {
+    left: 100%;
+}
+
+.btn-magic {
+    background: var(--gradient-2);
+    color: white;
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 18px 35px;
+}
+
+.btn-magic:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(240, 147, 251, 0.5);
+}
+
+.btn-reveal {
+    background: var(--gradient-3);
+    color: white;
+    width: 100%;
+}
+
+.btn-reveal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(79, 209, 197, 0.5);
+}
+
+.btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    margin-top: 20px;
+}
+
+.btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== TAB CONTENT ===== */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ===== LISTA DE PARTICIPANTES ===== */
+.participants-count {
+    text-align: center;
+    padding: 15px;
+    background: rgba(102, 126, 234, 0.2);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.participants-count #count {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.participants-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.participants-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.participants-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.participants-list::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.participant-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    animation: slideIn 0.4s ease-out;
+    transition: all 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.participant-item:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: translateX(5px);
+}
+
+.participant-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.participant-avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.participant-name {
+    font-weight: 500;
+}
+
+.participant-email {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-delete {
+    background: rgba(252, 129, 129, 0.2);
+    color: var(--danger);
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+    background: var(--danger);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* ===== SORTEIO ===== */
+.sorteio-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    text-align: center;
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+}
+
+.info-box i {
+    font-size: 2rem;
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.info-box span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.info-box p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.sorteio-animation {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.gift-box {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.gift-body {
+    width: 100px;
+    height: 80px;
+    background: var(--gradient-2);
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+}
+
+.gift-body::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-lid {
+    width: 110px;
+    height: 25px;
+    background: var(--gradient-1);
+    border-radius: 5px;
+    position: absolute;
+    top: 0;
+    left: -5px;
+    transition: all 0.5s ease;
+}
+
+.gift-lid::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: var(--secondary);
+    border-radius: 50%;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-box.open .gift-lid {
+    transform: translateY(-30px) rotate(-20deg);
+}
+
+.warning-text {
+    text-align: center;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+.warning-text i {
+    color: var(--accent);
+}
+
+/* ===== REVELAR ===== */
+.reveal-description {
+    text-align: center;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+.secret-result {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.5s ease;
+}
+
+.secret-result.hidden {
+    display: none;
+}
+
+.result-card {
+    background: var(--gradient-1);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: hidden;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 1s ease infinite;
+}
+
+.result-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.secret-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+    50% { text-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
+}
+
+.wishlist {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.wishlist h4 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.wishlist p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.auto-close-timer {
+    margin-top: 20px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    background: white;
+    width: 100%;
+    animation: timerCountdown 10s linear forwards;
+}
+
+@keyframes timerCountdown {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(500%) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== TOAST ===== */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 3000;
+}
+
+.toast {
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideInRight 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.toast-success {
+    background: rgba(72, 187, 120, 0.9);
+    color: white;
+}
+
+.toast-error {
+    background: rgba(252, 129, 129, 0.9);
+    color: white;
+}
+
+.toast-warning {
+    background: rgba(237, 137, 54, 0.9);
+    color: white;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2500;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: popIn 0.4s ease;
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: var(--warning);
+    margin-bottom: 20px;
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-cancel {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.btn-confirm {
+    background: var(--gradient-2);
+    color: white;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.footer .pulse {
+    color: var(--danger);
+    animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.security-badge {
+    margin-top: 10px;
+    font-size: 0.8rem;
+}
+
+.security-badge i {
+    color: var(--accent);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 600px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .tab-btn {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+    
+    .tab-btn span {
+        display: none;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .sorteio-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .secret-name {
+        font-size: 1.8rem;
+    }
+}
+    </style>
+
+    <script>// ===== DADOS E ESTADO =====
+let participantes = JSON.parse(localStorage.getItem('amigoSecreto_participantes')) || [];
+let sorteio = JSON.parse(localStorage.getItem('amigoSecreto_sorteio')) || null;
+let senhaGrupo = localStorage.getItem('amigoSecreto_senha') || '';
+
+// ===== INICIALIZAÇÃO =====
+document.addEventListener('DOMContentLoaded', () => {
+    initParticles();
+    initSnowflakes();
+    initTabs();
+    initForms();
+    updateUI();
+});
+
+// ===== PARTÍCULAS DE FUNDO =====
+function initParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['#667eea', '#f093fb', '#4fd1c5', '#f5576c'];
+    
+    for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.width = Math.random() * 10 + 5 + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = Math.random() * 10 + 15 + 's';
+        container.appendChild(particle);
+    }
+}
+
+// ===== FLOCOS DE NEVE =====
+function initSnowflakes() {
+    const container = document.getElementById('snowflakes');
+    const snowflakeChars = ['❄', '❅', '❆', '✧', '✦'];
+    
+    for (let i = 0; i < 50; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = Math.random() * 5 + 5 + 's';
+        snowflake.style.animationDelay = Math.random() * 10 + 's';
+        snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+        container.appendChild(snowflake);
+    }
+}
+
+// ===== NAVEGAÇÃO POR TABS =====
+function initTabs() {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetId = tab.dataset.tab;
+            
+            // Remover active de todos
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            // Adicionar active ao clicado
+            tab.classList.add('active');
+            document.getElementById(targetId).classList.add('active');
+            
+            // Atualizar UI
+            updateUI();
+        });
+    });
+}
+
+// ===== FORMULÁRIOS =====
+function initForms() {
+    // Cadastro
+    document.getElementById('form-cadastro').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const desejos = document.getElementById('desejos').value.trim();
+        
+        // Verificar se já existe
+        if (participantes.find(p => p.nome.toLowerCase() === nome.toLowerCase())) {
+            showToast('Este participante já está cadastrado!', 'error');
+            return;
+        }
+        
+        // Verificar se sorteio já foi realizado
+        if (sorteio) {
+            showToast('O sorteio já foi realizado! Não é possível adicionar novos participantes.', 'error');
+            return;
+        }
+        
+        // Adicionar participante
+        participantes.push({
+            id: Date.now(),
+            nome,
+            email,
+            desejos
+        });
+        
+        saveData();
+        updateUI();
+        
+        // Limpar formulário
+        e.target.reset();
+        
+        showToast(`${nome} foi adicionado com sucesso!`, 'success');
+    });
+    
+    // Sorteio
+    document.getElementById('btn-sortear').addEventListener('click', () => {
+        if (participantes.length < 3) {
+            showToast('É necessário pelo menos 3 participantes para o sorteio!', 'error');
+            return;
+        }
+        
+        if (sorteio) {
+            showToast('O sorteio já foi realizado!', 'warning');
+            return;
+        }
+        
+        // Mostrar modal de confirmação
+        document.getElementById('modal-confirmar').classList.remove('hidden');
+    });
+    
+    // Modal - Cancelar
+    document.getElementById('btn-cancelar').addEventListener('click', () => {
+        document.getElementById('modal-confirmar').classList.add('hidden');
+    });
+    
+    // Modal - Confirmar
+    document.getElementById('btn-confirmar').addEventListener('click', () => {
+        document.getElementById('modal-confirmar').classList.add('hidden');
+        realizarSorteio();
+    });
+    
+    // Revelar
+    document.getElementById('btn-revelar').addEventListener('click', () => {
+        const nome = document.getElementById('nome-revelar').value.trim();
+        
+        if (!nome) {
+            showToast('Digite seu nome!', 'error');
+            return;
+        }
+        
+        if (!sorteio) {
+            showToast('O sorteio ainda não foi realizado!', 'warning');
+            return;
+        }
+        
+        // Buscar resultado
+        const resultado = sorteio.find(s => s.de.toLowerCase() === nome.toLowerCase());
+        
+        if (!resultado) {
+            showToast('Nome não encontrado no sorteio!', 'error');
+            return;
+        }
+        
+        // Buscar dados do amigo secreto
+        const amigoSecreto = participantes.find(p => p.nome === resultado.para);
+        
+        // Mostrar resultado
+        mostrarResultado(amigoSecreto);
+    });
+    
+    // Fechar resultado
+    document.getElementById('btn-fechar').addEventListener('click', () => {
+        document.getElementById('secret-result').classList.add('hidden');
+        document.getElementById('nome-revelar').value = '';
+    });
+}
+
+// ===== REALIZAR SORTEIO =====
+function realizarSorteio() {
+    const giftBox = document.querySelector('.gift-box');
+    giftBox.classList.add('open');
+    
+    // Animação de sorteio
+    document.getElementById('btn-sortear').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sorteando...';
+    document.getElementById('btn-sortear').disabled = true;
+    
+    setTimeout(() => {
+        // Algoritmo de sorteio (garantindo que ninguém tire a si mesmo)
+        let tentativas = 0;
+        let sorteioValido = false;
+        let resultado = [];
+        
+        while (!sorteioValido && tentativas < 1000) {
+            tentativas++;
+            resultado = [];
+            const disponiveis = [...participantes];
+            
+            for (const participante of participantes) {
+                // Filtrar disponíveis (excluir a si mesmo)
+                const opcoes = disponiveis.filter(d => d.id !== participante.id);
+                
+                if (opcoes.length === 0) {
+                    break;
+                }
+                
+                // Escolher aleatoriamente
+                const indice = Math.floor(Math.random() * opcoes.length);
+                const escolhido = opcoes[indice];
+                
+                resultado.push({
+                    de: participante.nome,
+                    para: escolhido.nome
+                });
+                
+                // Remover dos disponíveis
+                const indexRemover = disponiveis.findIndex(d => d.id === escolhido.id);
+                disponiveis.splice(indexRemover, 1);
+            }
+            
+            // Verificar se sorteio é válido
+            if (resultado.length === participantes.length) {
+                sorteioValido = true;
+            }
+        }
+        
+        if (sorteioValido) {
+            // Criptografar resultado (simulação)
+            sorteio = resultado.map(r => ({
+                de: r.de,
+                para: r.para,
+                hash: btoa(r.de + ':' + r.para + ':' + Date.now())
+            }));
+            
+            saveData();
+            updateUI();
+            
+            showToast('🎉 Sorteio realizado com sucesso!', 'success');
+            
+            // Criar confetti
+            createConfetti();
+        } else {
+            showToast('Erro ao realizar sorteio. Tente novamente.', 'error');
+        }
+        
+        document.getElementById('btn-sortear').innerHTML = '<i class="fas fa-check"></i> Sorteio Realizado!';
+        
+    }, 2000);
+}
+
+// ===== MOSTRAR RESULTADO =====
+function mostrarResultado(amigoSecreto) {
+    document.getElementById('secret-name').textContent = amigoSecreto.nome;
+    
+    const wishlistDiv = document.getElementById('wishlist');
+    const wishlistContent = document.getElementById('wishlist-content');
+    
+    if (amigoSecreto.desejos) {
+        wishlistDiv.style.display = 'block';
+        wishlistContent.textContent = amigoSecreto.desejos;
+    } else {
+        wishlistDiv.style.display = 'none';
+    }
+    
+    document.getElementById('secret-result').classList.remove('hidden');
+    
+    // Criar confetti
+    createConfetti();
+    
+    // Auto fechar após 10 segundos
+    setTimeout(() => {
+        document.getElementById('secret-result').classList.add('hidden');
+        document.getElementById('nome-revelar').value = '';
+    }, 10000);
+}
+
+// ===== CRIAR CONFETTI =====
+function createConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    
+    const colors = ['#667eea', '#f093fb', '#4fd1c5', '#f5576c', '#ffd700', '#48bb78'];
+    
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        container.appendChild(confetti);
+    }
+}
+
+// ===== ATUALIZAR UI =====
+function updateUI() {
+    const lista = document.getElementById('lista-participantes');
+    const emptyState = document.getElementById('empty-state');
+    const count = document.getElementById('count');
+    const totalParticipantes = document.getElementById('total-participantes');
+    const statusSorteio = document.getElementById('status-sorteio');
+    
+    // Atualizar contagem
+    count.textContent = participantes.length;
+    totalParticipantes.textContent = participantes.length;
+    
+    // Status do sorteio
+    if (sorteio) {
+        statusSorteio.textContent = 'Realizado ✓';
+        statusSorteio.style.color = '#48bb78';
+        document.getElementById('btn-sortear').innerHTML = '<i class="fas fa-check"></i> Sorteio Realizado!';
+        document.getElementById('btn-sortear').disabled = true;
+        document.getElementById('btn-sortear').style.opacity = '0.7';
+    } else {
+        statusSorteio.textContent = 'Pendente';
+        statusSorteio.style.color = '#ed8936';
+    }
+    
+    // Lista de participantes
+    if (participantes.length === 0) {
+        lista.innerHTML = '';
+        emptyState.classList.remove('hidden');
+    } else {
+        emptyState.classList.add('hidden');
+        lista.innerHTML = participantes.map(p => `
+            <li class="participant-item" data-id="${p.id}">
+                <div class="participant-info">
+                    <div class="participant-avatar">${p.nome.charAt(0).toUpperCase()}</div>
+                    <div>
+                        <div class="participant-name">${p.nome}</div>
+                        <div class="participant-email">${p.email || 'Sem e-mail'}</div>
+                    </div>
+                </div>
+                ${!sorteio ? `
+                    <button class="btn-delete" onclick="removerParticipante(${p.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                ` : ''}
+            </li>
+        `).join('');
+    }
+}
+
+// ===== REMOVER PARTICIPANTE =====
+function removerParticipante(id) {
+    if (sorteio) {
+        showToast('Não é possível remover após o sorteio!', 'error');
+        return;
+    }
+    
+    const participante = participantes.find(p => p.id === id);
+    participantes = participantes.filter(p => p.id !== id);
+    
+    saveData();
+    updateUI();
+    
+    showToast(`${participante.nome} foi removido.`, 'warning');
+}
+
+// ===== SALVAR DADOS =====
+function saveData() {
+    localStorage.setItem('amigoSecreto_participantes', JSON.stringify(participantes));
+    localStorage.setItem('amigoSecreto_sorteio', JSON.stringify(sorteio));
+}
+
+// ===== TOAST NOTIFICATIONS =====
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    
+    const icons = {
+        success: 'check-circle',
+        error: 'times-circle',
+        warning: 'exclamation-circle'
+    };
+    
+    toast.innerHTML = `
+        <i class="fas fa-${icons[type]}"></i>
+        <span>${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+// ===== RESETAR TUDO (Para debug/admin) =====
+function resetarTudo() {
+    if (confirm('Tem certeza que deseja apagar todos os dados?')) {
+        localStorage.removeItem('amigoSecreto_participantes');
+        localStorage.removeItem('amigoSecreto_sorteio');
+        participantes = [];
+        sorteio = null;
+        updateUI();
+        location.reload();
+    }
+}
+
+// Expor função globalmente para o console
+window.resetarTudo = resetarTudo;</script>
+</body>
+</html>
